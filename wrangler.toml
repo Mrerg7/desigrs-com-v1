@@ -2,8 +2,17 @@
 # No Worker script / no adapter required
 name = "desigrs-com-v1"
 compatibility_date = "2026-08-11"
+workers_dev = true
 
 [assets]
 directory = "./dist"
 # Optional: handle SPA-style 404s if needed later
 # not_found_handling = "404-page"
+
+[[routes]]
+pattern = "desigrs.com"
+custom_domain = true
+
+[[routes]]
+pattern = "www.desigrs.com"
+custom_domain = true
