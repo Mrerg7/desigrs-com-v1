@@ -1,36 +1,53 @@
 # desigrs.com
 
-Premium domain sales landing page for **desigrs.com**.
+Mysterious, image-driven static site built with **Astro 7** + **Tailwind CSS 4**, deployed as pure **Cloudflare Workers Static Assets** (no adapter, assets-only).
 
 ## Stack
 
-- Astro 7 (pure static output)
-- Tailwind CSS v4 via `@tailwindcss/vite`
-- Content Collections
-- Cloudflare Workers Static Assets (no adapter)
-- Structured data + full OG meta
-- Sitemap + robots.txt
+- Astro 7 (static output)
+- Tailwind CSS 4 via `@tailwindcss/vite`
+- `@astrojs/sitemap`
+- Content Collections (ready)
+- Cloudflare Images CDN for the primary visual
+- Full Open Graph + Twitter cards + JSON-LD structured data
+- `robots.txt` + auto-generated sitemap
 
-## Development
+## Local development
 
 ```bash
 npm install
 npm run dev
 ```
 
-## Build & Deploy
+## Build & Deploy (Cloudflare Workers Static Assets)
 
 ```bash
 npm run build
+# outputs pure static files to ./dist
+
+# Deploy (requires wrangler logged in)
+npm run deploy
+# or
 npx wrangler deploy
 ```
 
-Or:
+`wrangler.toml` is configured for assets-only:
 
-```bash
-npm run deploy
+```toml
+[assets]
+directory = "./dist"
 ```
 
-## Acquisition
+No Worker script or `@astrojs/cloudflare` adapter is required.
 
-Contact: sales@desertrich.com
+## Domain
+
+Production target: **https://desigrs.com**
+
+CTA routes to: `sales@desertrich.com`
+
+## Notes
+
+- Fully static, edge-cached via Cloudflare.
+- Mobile-first, full-viewport image with atmospheric fades, vignette, grain, and subtle drift.
+- No body copy — visual + single acquisition CTA + required disclaimer footer.

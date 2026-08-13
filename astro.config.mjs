@@ -3,13 +3,13 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
-// Pure static output — no adapter. Deploy dist/ as Workers Static Assets only.
+// https://astro.build/config
 export default defineConfig({
   site: 'https://desigrs.com',
   output: 'static',
-  trailingSlash: 'always',
   integrations: [sitemap()],
   vite: {
     plugins: [tailwindcss()],
   },
+  // Pure static — no adapter required for Cloudflare Workers Static Assets
 });

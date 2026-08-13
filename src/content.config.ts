@@ -1,35 +1,17 @@
-import { defineCollection } from 'astro:content';
-import { file } from 'astro/loaders';
-import { z } from 'astro/zod';
+import { defineCollection, z } from 'astro:content';
 
-const site = defineCollection({
-  loader: file('./src/content/site/default.json'),
+/**
+ * Minimal content collection for site metadata / future expansion.
+ * Currently unused on the single-page mystic site, but ready for
+ * Content Collections workflow.
+ */
+const meta = defineCollection({
+  type: 'data',
   schema: z.object({
-    domain: z.string(),
-    email: z.string().email(),
-    tagline: z.string(),
-    heroSupport: z.string(),
-    trustPoints: z.array(z.string()),
-    valueProps: z.array(
-      z.object({
-        title: z.string(),
-        body: z.string(),
-      }),
-    ),
-    trends: z.array(
-      z.object({
-        title: z.string(),
-        body: z.string(),
-      }),
-    ),
-    seoPoints: z.array(
-      z.object({
-        title: z.string(),
-        body: z.string(),
-      }),
-    ),
-    disclaimer: z.string(),
+    title: z.string(),
+    description: z.string().optional(),
+    image: z.string().url().optional(),
   }),
 });
 
-export const collections = { site };
+export const collections = { meta };
