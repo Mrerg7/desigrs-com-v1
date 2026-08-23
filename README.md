@@ -31,20 +31,13 @@ npm run deploy
 npx wrangler deploy
 ```
 
-`wrangler.toml` is configured for assets-only:
-
-```toml
-[assets]
-directory = "./dist"
-```
-
-No Worker script or `@astrojs/cloudflare` adapter is required.
+`wrangler.toml` serves static assets from `./dist` with a minimal edge Worker (`src/worker.js`) that 301-redirects `www` and `http` to the canonical `https://desigrs.com` URL.
 
 ## Domain
 
 Production target: **https://desigrs.com**
 
-CTA routes to: `sales@desertrich.com`
+CTA routes to: `erg@desigrs.com`
 
 ## Notes
 
