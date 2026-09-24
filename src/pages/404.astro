@@ -1,0 +1,42 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { SITE } from '../lib/seo';
+---
+
+<Layout
+  title={`Page not found — ${SITE.domain}`}
+  description="The page you are looking for does not exist. Return to desigrs.com, the short brandable .com domain offered for sale."
+  noindex={true}
+>
+  <main class="flex min-h-svh w-full flex-col bg-[var(--color-void)] px-5 py-14 sm:px-8">
+    <header>
+      <a
+        href="/"
+        class="inline-flex min-h-11 items-center text-[11px] uppercase tracking-[0.4em] text-[var(--color-whisper)] transition-colors hover:text-[var(--color-ghost)]"
+      >
+        desigrs<span class="text-white/55">.com</span>
+      </a>
+    </header>
+
+    <div class="mx-auto flex w-full max-w-3xl flex-1 flex-col justify-center py-16">
+      <p class="text-[11px] uppercase tracking-[0.34em] text-[var(--color-whisper)]">404</p>
+      <h1 class="mt-4 text-[clamp(2rem,9vw,3.5rem)] leading-tight text-balance">
+        This page does not exist
+      </h1>
+      <p class="mt-4 max-w-xl text-base leading-relaxed text-white/70">
+        The address you followed is not part of this site. desigrs.com itself is available —
+        head back to the homepage or make an offer.
+      </p>
+
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+        <a href="/" class="btn-primary">Back to homepage</a>
+        <a href={`mailto:${SITE.contactEmail}`} class="btn-secondary">{SITE.contactEmail}</a>
+      </div>
+    </div>
+
+    <p class="mx-auto max-w-2xl text-center text-xs leading-relaxed text-white/55">
+      This website is for demonstration and informational purposes only. It does not constitute an
+      offer of services, a commitment to deploy, or a guarantee of outcomes.
+    </p>
+  </main>
+</Layout>

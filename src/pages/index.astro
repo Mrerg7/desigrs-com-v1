@@ -1,28 +1,87 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import {
+  FAQS,
+  SITE,
+  generateDomainOfferSchema,
+  generateFAQSchema,
+  generateWebPageSchema,
+} from '../lib/seo';
 
-const IMAGE =
+const HERO_IMAGE =
   'https://imagedelivery.net/-sPAUAWeA405NiWJ0SNIQA/d37c05fa-90e9-4601-d889-8b174b54a600/public';
+const EMAIL = SITE.contactEmail;
+
+const title = `${SITE.domain} — ${SITE.tagline}`;
+const description = SITE.description;
+
+const offerHref = `mailto:${EMAIL}?subject=${encodeURIComponent(
+  `Offer for ${SITE.domain}`,
+)}&body=${encodeURIComponent(
+  `Hi,\n\nI would like to make an offer for ${SITE.domain}.\n\nOffer (USD): $\n\nIntended use:\n\nName:\nCountry:\n\nThank you,`,
+)}`;
+const mailHref = `mailto:${EMAIL}`;
+
+const schemas = [
+  generateWebPageSchema({ name: title, description, url: `${SITE.url}/` }),
+  generateDomainOfferSchema(),
+  generateFAQSchema(FAQS),
+];
+
+const valueProps = [
+  {
+    num: '01',
+    title: 'Short and brandable',
+    body: 'Seven letters, one word, no hyphens or numbers. It reads as “designers”, so it is easy to spell, easy to say and easy to repeat over the phone.',
+  },
+  {
+    num: '02',
+    title: '.com authority',
+    body: 'The .com extension still earns the most trust and the strongest inbound links — real domain authority from day one, instead of a compromise TLD.',
+  },
+  {
+    num: '03',
+    title: 'Launch ready',
+    body: 'Clean history with no penalties or baggage. Take the transfer, point DNS at your host, and the site is live the same day you own it.',
+  },
+];
+
+const steps = [
+  {
+    num: '01',
+    title: 'Send your offer',
+    body: `Email ${EMAIL} with your offer and how you plan to use the name. Every enquiry gets a written reply, usually within one business day.`,
+  },
+  {
+    num: '02',
+    title: 'Agree and pay securely',
+    body: 'We confirm a firm price and open an Escrow.com transaction. Your funds stay protected until the domain is in your account.',
+  },
+  {
+    num: '03',
+    title: 'Take ownership',
+    body: 'The domain is pushed to your registrar with a signed bill of sale. Most purchases complete in one to three business days.',
+  },
+];
 ---
 
-<Layout
-  title="desigrs"
-  description="desigrs — premium domain acquisition and digital presence."
->
+<Layout title={title} description={description} schemas={schemas}>
   <main class="w-full bg-[var(--color-void)]">
-    <!-- Full-bleed mystic hero -->
-    <section class="relative min-h-dvh w-full overflow-hidden">
+    <!-- Full-bleed mystic hero with primary conversion above the fold -->
+    <section id="hero" class="relative min-h-svh w-full overflow-hidden">
       <div class="absolute inset-0 overflow-hidden">
-        <img
-          src={IMAGE}
-          alt=""
-          width="1920"
-          height="1080"
-          decoding="async"
-          fetchpriority="high"
-          class="mystic-image absolute inset-0 h-full w-full object-cover object-center drift-layer select-none"
-          style="will-change: transform, opacity, filter;"
-        />
+        <div class="drift-layer absolute inset-0 h-full w-full will-change-transform">
+          <img
+            src={HERO_IMAGE}
+            alt="Abstract brand artwork for desigrs.com, a short .com domain for sale"
+            width="1366"
+            height="745"
+            loading="eager"
+            decoding="async"
+            fetchpriority="high"
+            class="mystic-image absolute inset-0 h-full w-full object-cover object-center select-none"
+          />
+        </div>
       </div>
 
       <!-- Layered atmospheric overlays -->
@@ -34,7 +93,14 @@ const IMAGE =
 
       <div
         class="pointer-events-none absolute inset-0"
-        style="background: linear-gradient(to bottom, rgba(5,5,8,0.65) 0%, transparent 28%, transparent 62%, rgba(5,5,8,0.85) 100%);"
+        style="background: linear-gradient(to bottom, rgba(5,5,8,0.75) 0%, rgba(5,5,8,0.20) 20%, rgba(5,5,8,0.50) 46%, rgba(5,5,8,0.88) 72%, rgba(5,5,8,0.98) 100%);"
+        aria-hidden="true"
+      ></div>
+
+      <!-- Left scrim keeps the copy legible over the artwork on wide screens -->
+      <div
+        class="pointer-events-none absolute inset-0 hidden sm:block"
+        style="background: linear-gradient(to right, rgba(5,5,8,0.85) 0%, rgba(5,5,8,0.5) 42%, rgba(5,5,8,0) 72%);"
         aria-hidden="true"
       ></div>
 
@@ -52,33 +118,244 @@ const IMAGE =
         class="pointer-events-none absolute inset-0 shadow-[inset_0_0_120px_rgba(0,0,0,0.75)]"
         aria-hidden="true"
       ></div>
+
+      <div
+        class="relative z-10 mx-auto flex min-h-svh w-full max-w-6xl flex-col justify-between gap-12 px-5 pb-14 pt-7 sm:px-8 sm:pb-20 sm:pt-9"
+      >
+        <header class="flex items-center justify-between gap-4">
+          <a
+            href="/"
+            class="inline-flex min-h-11 items-center text-[11px] uppercase tracking-[0.4em] text-[var(--color-whisper)] transition-colors hover:text-[var(--color-ghost)]"
+          >
+            desigrs<span class="text-white/55">.com</span>
+          </a>
+          <nav aria-label="Secondary" class="-mr-2 flex items-center">
+            <a
+              href="#why"
+              class="inline-flex min-h-11 items-center px-2 text-[11px] uppercase tracking-[0.22em] text-white/60 transition-colors hover:text-[var(--color-ghost)]"
+              >Why it works</a
+            >
+            <a
+              href="#faq"
+              class="inline-flex min-h-11 items-center px-2 text-[11px] uppercase tracking-[0.22em] text-white/60 transition-colors hover:text-[var(--color-ghost)]"
+              >FAQ</a
+            >
+            <a
+              href={offerHref}
+              class="hidden min-h-11 items-center rounded-full border border-white/25 px-5 text-[11px] uppercase tracking-[0.22em] text-[var(--color-ghost)] transition-colors hover:border-white/60 sm:inline-flex"
+              >Inquire</a
+            >
+          </nav>
+        </header>
+
+        <div class="hero-copy max-w-3xl">
+          <p class="text-[11px] uppercase tracking-[0.34em] text-[var(--color-whisper)]">
+            Premium domain for sale
+          </p>
+
+          <h1
+            class="mt-4 text-[clamp(2.75rem,13vw,6rem)] leading-[0.95] font-medium tracking-[-0.03em] text-balance"
+          >
+            <span>desigrs</span><span class="text-[var(--color-whisper)]">.com</span>
+          </h1>
+
+          <p class="mt-5 max-w-xl text-base leading-relaxed text-white/75 sm:text-lg">
+            A seven-letter <strong class="font-semibold text-[var(--color-ghost)]">.com</strong>{' '}
+            that reads as “designers” — built for a design studio, creative agency, portfolio or
+            design software brand. Offer it a home.
+          </p>
+
+          <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <a href={offerHref} class="btn-primary">Make an offer</a>
+            <a href={mailHref} class="btn-secondary">{EMAIL}</a>
+          </div>
+
+          <p
+            class="mt-6 flex flex-wrap gap-x-4 gap-y-1 text-[11px] uppercase tracking-[0.16em] text-white/60"
+          >
+            <span>Escrow.com protected</span>
+            <span aria-hidden="true" class="text-white/30">·</span>
+            <span>Fast transfer</span>
+            <span aria-hidden="true" class="text-white/30">·</span>
+            <span>Response within one business day</span>
+          </p>
+        </div>
+      </div>
     </section>
 
-    <!-- Acquisition CTA — below hero -->
-    <section class="cta-reveal relative z-20 flex justify-center bg-[var(--color-void)] px-6 py-10 sm:py-12">
-      <a
-        href="mailto:erg@desigrs.com"
-        class="group relative inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full border border-white/10 bg-black/30 px-8 py-3.5 text-xs font-medium tracking-[0.28em] uppercase text-[var(--color-whisper)] backdrop-blur-md transition-all duration-700 hover:border-white/25 hover:bg-black/45 hover:text-[var(--color-ghost)] hover:shadow-[0_0_40px_rgba(180,160,140,0.15)] focus:outline-none focus-visible:ring-1 focus-visible:ring-white/30"
-        aria-label="Contact erg@desigrs.com"
-      >
-        <span class="relative z-10">Inquire</span>
-        <span
-          class="absolute inset-0 rounded-full bg-gradient-to-r from-transparent via-white/5 to-transparent opacity-0 transition-opacity duration-700 group-hover:opacity-100"
-          aria-hidden="true"
-        ></span>
-      </a>
+    <!-- Value proposition -->
+    <section id="why" class="relative z-20 scroll-mt-6 bg-[var(--color-void)] py-14 sm:py-20">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8">
+        <p class="text-[11px] uppercase tracking-[0.34em] text-[var(--color-whisper)]">
+          Why this name
+        </p>
+        <h2 class="mt-3 max-w-3xl text-2xl leading-tight text-balance sm:text-4xl">
+          Seven letters that read as “designers”
+        </h2>
+        <p class="mt-4 max-w-2xl text-base leading-relaxed text-white/65">
+          Great domains do three jobs: they are memorable, they look credible in a link, and they
+          cost nothing to explain. desigrs.com does all three.
+        </p>
+
+        <div class="mt-10 grid gap-4 sm:grid-cols-3">
+          {
+            valueProps.map((item) => (
+              <article class="rounded-2xl border border-white/10 bg-white/[0.03] p-6 transition-colors duration-300 hover:border-white/25 hover:bg-white/[0.05]">
+                <span class="text-[11px] tracking-[0.3em] text-white/55">{item.num}</span>
+                <h3 class="mt-3 text-lg text-[var(--color-ghost)]">{item.title}</h3>
+                <p class="mt-2 text-sm leading-relaxed text-white/65">{item.body}</p>
+              </article>
+            ))
+          }
+        </div>
+      </div>
     </section>
 
-    <!-- Footer disclaimer -->
-    <footer class="footer-reveal relative z-30 px-5 pb-8 pt-2 sm:px-8 sm:pb-10">
-      <p
-        class="mx-auto max-w-2xl text-center text-[10px] leading-relaxed tracking-wide text-white/25 sm:text-xs"
+    <!-- Buying process -->
+    <section id="buy" class="relative z-20 scroll-mt-6 bg-[var(--color-void)] pb-14 sm:pb-20">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8">
+        <div class="rounded-3xl border border-white/10 bg-white/[0.02] p-6 sm:p-10">
+          <p class="text-[11px] uppercase tracking-[0.34em] text-[var(--color-whisper)]">
+            How it works
+          </p>
+          <h2 class="mt-3 text-2xl leading-tight sm:text-3xl">How to buy desigrs.com</h2>
+
+          <ol class="mt-8 grid gap-8 sm:grid-cols-3">
+            {
+              steps.map((step) => (
+                <li class="relative">
+                  <span class="flex size-9 items-center justify-center rounded-full border border-white/20 text-[11px] tracking-[0.1em] text-[var(--color-ghost)]">
+                    {step.num}
+                  </span>
+                  <h3 class="mt-4 text-base text-[var(--color-ghost)] sm:text-lg">{step.title}</h3>
+                  <p class="mt-2 text-sm leading-relaxed text-white/65">{step.body}</p>
+                </li>
+              ))
+            }
+          </ol>
+
+          <div class="mt-9 flex flex-col gap-3 border-t border-white/10 pt-8 sm:flex-row sm:items-center">
+            <a href={offerHref} class="btn-primary">Start your offer</a>
+            <a href={mailHref} class="btn-secondary">{EMAIL}</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="relative z-20 scroll-mt-6 bg-[var(--color-void)] pb-14 sm:pb-20">
+      <div class="mx-auto max-w-6xl px-5 sm:px-8">
+        <p class="text-[11px] uppercase tracking-[0.34em] text-[var(--color-whisper)]">
+          Questions
+        </p>
+        <h2 class="mt-3 text-2xl leading-tight sm:text-4xl">Frequently asked questions</h2>
+
+        <div class="mt-8 divide-y divide-white/10 border-y border-white/10">
+          {
+            FAQS.map((faq) => (
+              <div class="py-6">
+                <h3 class="text-base leading-snug text-[var(--color-ghost)] sm:text-lg">
+                  {faq.question}
+                </h3>
+                <p class="mt-2 max-w-3xl text-sm leading-relaxed text-white/65 sm:text-base">
+                  {faq.answer}
+                </p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing conversion band -->
+    <section
+      id="inquire"
+      class="relative z-20 scroll-mt-6 bg-[var(--color-void)] px-5 pb-16 sm:px-8 sm:pb-24"
+    >
+      <div
+        class="mx-auto max-w-4xl rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.07] to-transparent p-7 text-center sm:p-14"
       >
-        This website is for demonstration and informational purposes only. It does not constitute an
-        offer of services, a commitment to deploy, or a guarantee of outcomes. All statistics,
-        projections, and references to specific technologies are based on publicly available
-        information as of the date shown and are subject to change.
-      </p>
+        <p class="text-[11px] uppercase tracking-[0.34em] text-[var(--color-whisper)]">
+          Available now
+        </p>
+        <h2 class="mt-4 text-3xl leading-tight text-balance sm:text-5xl">
+          Own <span class="text-[var(--color-whisper)]">desigrs.com</span>
+        </h2>
+        <p class="mx-auto mt-4 max-w-xl text-base leading-relaxed text-white/70">
+          Send an offer and you will get a firm price in writing, a protected Escrow.com checkout,
+          and a transfer that usually finishes within one to three business days.
+        </p>
+
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
+          <a href={offerHref} class="btn-primary">Make an offer</a>
+          <a href={mailHref} class="btn-secondary">{EMAIL}</a>
+        </div>
+
+        <p class="mt-6 text-[11px] uppercase tracking-[0.16em] text-white/60">
+          No obligation · Buyer funds held in escrow · Reply within one business day
+        </p>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-reveal relative z-30 border-t border-white/10 px-5 pb-28 pt-8 sm:px-8 sm:pb-12">
+      <div class="mx-auto flex max-w-6xl flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
+        <div>
+          <p class="text-[11px] uppercase tracking-[0.4em] text-[var(--color-whisper)]">
+            desigrs<span class="text-white/55">.com</span>
+          </p>
+          <p class="mt-3 text-sm text-white/65">
+            <a href={mailHref} class="underline decoration-white/30 underline-offset-4 hover:text-[var(--color-ghost)]"
+              >{EMAIL}</a
+            >
+            <span class="mx-2 text-white/30" aria-hidden="true">·</span>
+            <a href="#faq" class="underline decoration-white/30 underline-offset-4 hover:text-[var(--color-ghost)]"
+              >FAQ</a
+            >
+          </p>
+        </div>
+
+        <p class="max-w-2xl text-xs leading-relaxed text-white/55 sm:text-right">
+          This website is for demonstration and informational purposes only. It does not constitute
+          an offer of services, a commitment to deploy, or a guarantee of outcomes. All statistics,
+          projections, and references to specific technologies are based on publicly available
+          information as of the date shown and are subject to change.
+        </p>
+      </div>
     </footer>
   </main>
+
+  <!-- Sticky mobile CTA, revealed once the hero scrolls out of view -->
+  <div
+    id="sticky-cta"
+    aria-hidden="true"
+    class="fixed inset-x-0 bottom-0 z-50 flex justify-center px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:hidden"
+  >
+    <a
+      href={offerHref}
+      tabindex="-1"
+      class="flex min-h-12 w-full items-center justify-center rounded-full bg-[var(--color-ghost)] px-6 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--color-void)] shadow-[0_10px_40px_rgba(0,0,0,0.6)]"
+      aria-label={`Make an offer for ${SITE.domain}`}
+    >
+      Make an offer
+    </a>
+  </div>
+
+  <script>
+    const bar = document.getElementById('sticky-cta');
+    const hero = document.getElementById('hero');
+    const barLink = bar?.querySelector('a');
+    if (bar && hero && 'IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          const show = !entries[0]?.isIntersecting;
+          bar.classList.toggle('is-visible', show);
+          bar.setAttribute('aria-hidden', show ? 'false' : 'true');
+          if (barLink) barLink.tabIndex = show ? 0 : -1;
+        },
+        { threshold: 0.1 },
+      );
+      observer.observe(hero);
+    }
+  </script>
 </Layout>

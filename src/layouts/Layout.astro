@@ -1,26 +1,43 @@
 ---
 import '../styles/global.css';
+import {
+  SITE,
+  generateFAQSchema,
+  generateOrganizationSchema,
+  generateWebSiteSchema,
+} from '../lib/seo';
 
 interface Props {
   title?: string;
   description?: string;
   image?: string;
   noindex?: boolean;
+  schemas?: Record<string, unknown>[];
 }
 
 const {
-  title = 'desigrs',
-  description = '',
-  image = 'https://imagedelivery.net/-sPAUAWeA405NiWJ0SNIQA/d37c05fa-90e9-4601-d889-8b174b54a600/public',
+  title = `${SITE.domain} — ${SITE.tagline}`,
+  description = SITE.description,
+  image = SITE.ogImage,
   noindex = false,
+  schemas = [],
 } = Astro.props;
 
-const siteOrigin = Astro.site ?? new URL('https://desigrs.com');
-const canonicalPath =
-  Astro.url.pathname.replace(/\/index\.html$/i, '/').replace(/\/?$/, '/') || '/';
+const siteOrigin = Astro.site ?? new URL(SITE.url);
+const canonicalPath = Astro.url.pathname.replace(/\/index\.html$/i, '/').replace(/\/?$/, '/') || '/';
 const canonicalURL = new URL(canonicalPath, siteOrigin).href;
-const siteName = 'desigrs.com';
-const ogImage = image;
+const siteName = SITE.name;
+const hasFAQ = schemas.some((node) => node['@type'] === 'FAQPage');
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    generateWebSiteSchema(),
+    generateOrganizationSchema(),
+    ...schemas,
+    ...(hasFAQ ? [] : [generateFAQSchema()]),
+  ],
+};
 ---
 
 <!doctype html>
@@ -33,8 +50,13 @@ const ogImage = image;
     <!-- Primary -->
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="keywords" content="desigrs.com, desigrs domain for sale, brandable domain for sale, short .com domain, buy desigrs.com, premium domain name, design agency domain" />
+    <meta name="author" content={SITE.contactEmail} />
+    <meta
+      name="robots"
+      content={noindex ? 'noindex, nofollow' : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'}
+    />
     <meta name="google-site-verification" content="aivJPeUqKSh_TV4VXfrEG_Z0QtgpEizp9fkh_XsdD0k" />
-    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonicalURL} />
 
     <!-- Icons -->
@@ -46,40 +68,30 @@ const ogImage = image;
     <meta name="theme-color" content="#050505" />
     <meta name="color-scheme" content="dark" />
 
+    <!-- Performance: hero LCP image -->
+    <link rel="preconnect" href="https://imagedelivery.net" crossorigin />
+
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:site_name" content={siteName} />
-    <meta property="og:image" content={ogImage} />
+    <meta property="og:image" content={image} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="desigrs" />
+    <meta property="og:image:alt" content={title} />
     <meta property="og:locale" content="en_US" />
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={ogImage} />
-    <meta name="twitter:image:alt" content="desigrs" />
+    <meta name="twitter:image" content={image} />
+    <meta name="twitter:image:alt" content={title} />
 
     <!-- Structured Data -->
-    <script type="application/ld+json" set:html={JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "WebSite",
-      "name": siteName,
-      "url": "https://desigrs.com",
-      "description": description || "desigrs",
-      "image": ogImage,
-      "publisher": {
-        "@type": "Organization",
-        "name": "desigrs",
-        "url": "https://desigrs.com",
-        "email": "erg@desigrs.com"
-      }
-    })} />
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   </head>
   <body class="bg-[var(--color-void)] text-[var(--color-ghost)]">
     <slot />
