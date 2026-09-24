@@ -68,4 +68,4 @@ npm run deploy     # astro build && wrangler deploy
 
 Production: **https://desigrs.com**
 
-CTA routes to: `erg@desigrs.com`
+CTA routes to: `sales@desertrich.com`

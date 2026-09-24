@@ -7,7 +7,7 @@ export const SITE = {
     'desigrs.com is a short, brandable .com domain for sale — ideal for a design studio, agency or SaaS brand. Make an offer; secure Escrow.com transfer in days.',
   ogImage: 'https://desigrs.com/og-image.jpg',
   logoImage: 'https://desigrs.com/favicon.png',
-  contactEmail: 'erg@desigrs.com',
+  contactEmail: 'sales@desertrich.com',
 };
 
 export interface FAQ {
@@ -19,7 +19,7 @@ export const FAQS: FAQ[] = [
   {
     question: 'Is desigrs.com for sale?',
     answer:
-      'Yes. desigrs.com is listed for sale and is available to acquire now. Email erg@desigrs.com with your offer and you will receive a reply, usually within one business day.',
+      'Yes. desigrs.com is listed for sale and is available to acquire now. Email sales@desertrich.com with your offer and you will receive a reply, usually within one business day.',
   },
   {
     question: 'How much does desigrs.com cost?',
